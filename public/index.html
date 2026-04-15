@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure E-Governance Information Exchange</title>
+    <meta name="description" content="Secure E-Governance System for End-to-End Encrypted communications.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-shield-halved" style="color: white;"></i>
+            </div>
+            <h1>GovExchange Secure</h1>
+        </div>
+        <div class="auth-nav">
+            <div id="userInfo" class="user-info"></div>
+            <button id="btnNavLogin" class="outline" style="width: auto; padding: 0.5rem 1rem;">Login</button>
+            <button id="btnNavRegister" class="primary" style="width: auto; padding: 0.5rem 1rem;">Register</button>
+            <button id="btnNavLogout" class="secondary" style="display: none; width: auto; padding: 0.5rem 1rem;">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Alerts Global -->
+        
+
+        <!-- View: Register -->
+        <section id="viewRegister" class="view active">
+            <div class="glass-card auth-container">
+                <h2>Create Account</h2>
+                <p class="subtitle">Secure key generation happens locally.</p>
+                <div id="registerAlert" class="alert-box"></div>
+                <form id="formRegister">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="regRole">Role</label>
+                        <select id="regRole" required>
+                            <option value="Citizen">Citizen</option>
+                            <option value="Government Officer">Government Officer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="primary btn-loading" id="btnRegisterSubmit">
+                        <span class="btn-text">Register & Generate Keys</span>
+                        <div class="loader"></div>
+                    </button>
+                    <p class="text-center mt-4">
+                        Already have an account? <a href="#" class="link" onclick="app.navigate('login')">Login here</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- View: Login -->
+        <section id="viewLogin" class="view">
+            <div class="glass-card auth-container">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Enter your credentials to access the secure portal.</p>
+                <div id="loginAlert" class="alert-box"></div>
+                <form id="formLogin">
+                    <div class="form-group">
+                        <label for="logEmail">Email Address</label>
+                        <input type="email" id="logEmail" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="logPassword">Password</label>
+                        <input type="password" id="logPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="primary btn-loading" id="btnLoginSubmit">
+                        <span class="btn-text">Sign In</span>
+                        <div class="loader"></div>
+                    </button>
+                    <p class="text-center mt-4">
+                        Need an account? <a href="#" class="link" onclick="app.navigate('register')">Register here</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- View: Dashboard Area -->
+        <section id="viewDashboard" class="view">
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <div class="glass-card sidebar">
+                    <div class="nav-item active" onclick="app.showTab('inbox')" id="tab-inbox">
+                        <i class="fa-solid fa-inbox"></i> Secure Inbox
+                    </div>
+                    <div class="nav-item" onclick="app.showTab('compose')" id="tab-compose">
+                        <i class="fa-solid fa-pen-to-square"></i> Send Message
+                    </div>
+                    <div class="nav-item" onclick="app.showTab('sent')" id="tab-sent">
+                        <i class="fa-regular fa-paper-plane"></i> Sent Messages
+                    </div>
+                    <div class="nav-item" onclick="app.showTab('logs')" id="tab-logs">
+                        <i class="fa-solid fa-shield-halved"></i> Audit Logs
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="glass-card content-area">
+                    
+                    <!-- Tab: Inbox -->
+                    <div id="content-inbox">
+                        <h2>Secure Inbox</h2>
+                        <p class="subtitle mb-4">Messages encrypted with your public key.</p>
+                        <div class="message-list" id="inboxList">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tab: Compose -->
+                    <div id="content-compose" style="display: none;">
+                        <h2>Compose Encrypted Message</h2>
+                        <p class="subtitle mb-4">Messages are E2E encrypted before leaving your browser.</p>
+                        <div id="composeAlert" class="alert-box"></div>
+                        <form id="formCompose">
+                            <div class="form-group">
+                                <label for="compReceiver">Recipient</label>
+                                <select id="compReceiver" required>
+                                    <option value="">Select recipient...</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="compMessage">Secure Message</label>
+                                <textarea id="compMessage" rows="5" required placeholder="Type your highly sensitive message here..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="compFile">Attachment (Optional File/Image)</label>
+                                <input type="file" id="compFile">
+                                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Max 5MB for demo purposes.</p>
+                            </div>
+                            
+                            <!-- Important Instruction block -->
+                            <div style="background: rgba(99, 102, 241, 0.1); border-left: 3px solid var(--primary); padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem;">
+                                <h4 style="font-size: 0.875rem; color: var(--text-main); margin-bottom: 0.5rem;">🔒 Encryption Protocol</h4>
+                                <ul style="font-size: 0.8rem; color: var(--text-muted); margin-left: 1.2rem; line-height: 1.5;">
+                                    <li>Message compressed and encrypted via AES-256-GCM</li>
+                                    <li>AES key encrypted with recipient's RSA Public Key</li>
+                                    <li>Signed with your Private Key (RSA-PSS) for integrity</li>
+                                </ul>
+                            </div>
+
+                            <button type="submit" class="primary btn-loading" id="btnSendSubmit">
+                                <i class="fa-solid fa-lock"></i> <span class="btn-text">Encrypt & Send</span>
+                                <div class="loader"></div>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tab: Sent -->
+                    <div id="content-sent" style="display: none;">
+                        <h2>Sent Messages</h2>
+                        <p class="subtitle mb-4">History of secure messages you've sent.</p>
+                        <div class="message-list" id="sentList">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tab: Logs -->
+                    <div id="content-logs" style="display: none;">
+                        <h2>System Audit Logs</h2>
+                        <p class="subtitle mb-4">Tracks verification status and potential tampering events.</p>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid var(--border-color); text-align: left;">
+                                        <th style="padding: 1rem 0.5rem; color: var(--text-muted);">Time</th>
+                                        <th style="padding: 1rem 0.5rem; color: var(--text-muted);">Message ID</th>
+                                        <th style="padding: 1rem 0.5rem; color: var(--text-muted);">Sender &rarr; Receiver</th>
+                                        <th style="padding: 1rem 0.5rem; color: var(--text-muted);">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="logsList">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Read Message Area -->
+                    <div id="content-read" style="display: none;">
+                        <button class="secondary mb-4" onclick="app.showTab('inbox')" style="width: auto; padding: 0.5rem 1rem;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Inbox
+                        </button>
+                        
+                        <div id="readMessageContainer">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Private Key Modal for Decryption -->
+        <div id="keyModal" class="modal-overlay">
+            <div class="glass-card modal-content" onclick="event.stopPropagation()">
+                <h2><i class="fa-solid fa-key" style="color: var(--secondary);"></i> Private Key Required</h2>
+                <p class="subtitle">Please provide your private key (.pem) to decrypt this message.</p>
+                <div id="modalAlert" class="alert-box"></div>
+                
+                <div class="file-drop-zone" id="keyDropZone" onclick="document.getElementById('privateKeyFile').click()">
+                    <i class="fa-regular fa-file-code"></i>
+                    <p>Click or drag your <b>private_key.pem</b> here</p>
+                    <input type="file" id="privateKeyFile" style="display: none;" accept=".pem">
+                </div>
+                
+                <p class="text-center" style="font-size: 0.8rem; color: var(--text-muted); margin: 1rem 0;">OR PASTE KEY BELOW</p>
+                
+                <textarea id="privateKeyText" rows="6" placeholder="-----BEGIN PRIVATE KEY-----..."></textarea>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button class="secondary" onclick="app.closeModal()">Cancel</button>
+                    <button class="primary btn-loading" id="btnDecryptMsg" onclick="app.decryptAndVerifyMessage()">
+                        <i class="fa-solid fa-unlock-keyhole"></i> <span class="btn-text">Decrypt</span>
+                        <div class="loader"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="crypto.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
